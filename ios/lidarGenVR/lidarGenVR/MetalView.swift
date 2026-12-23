@@ -9,6 +9,11 @@ import SwiftUI
 import MetalKit
 
 struct MetalView: UIViewRepresentable {
+    func makeCoordinator() -> Renderer {
+        let renderer = Renderer(device: MTLCreateSystemDefaultDevice()!)
+        return renderer
+    }
+    
     func makeUIView(context: Context) -> MTKView {
         let myView: MTKView = MTKView()
         myView.device = context.coordinator.device
@@ -16,11 +21,8 @@ struct MetalView: UIViewRepresentable {
         myView.delegate = context.coordinator
         return myView
     }
+    
     func updateUIView(_ uiView: MTKView, context: Context) {
         
-    }
-    func makeCoordinator() -> Renderer {
-        let renderer = Renderer(device: MTLCreateSystemDefaultDevice()!)
-        return renderer
     }
 }
