@@ -2,3 +2,6 @@ xcuserdata/
 DerivedData/
 .DS_Store
 recordings/
+*.p12
+*.p8
+*.mobileprovision
